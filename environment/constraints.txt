@@ -1,0 +1,4 @@
+# Transitive runtime dependencies for scikit-learn 1.8.0.
+# Main application packages are pinned in ../requirements.txt.
+joblib==1.5.3
+threadpoolctl==3.6.0

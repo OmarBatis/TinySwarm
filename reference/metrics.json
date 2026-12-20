@@ -1,0 +1,262 @@
+{
+  "seed": 20261220,
+  "initial_state_perturbed": false,
+  "policy_mode": "int8",
+  "safety_governor_enabled": true,
+  "num_drones": 10,
+  "duration_s": 60.0,
+  "physics_hz": 300,
+  "policy_hz": 25,
+  "video_fps": 30,
+  "physics_steps": 18000,
+  "min_separation_m": 1.5699772285598799,
+  "drone_radius_m": 0.42,
+  "min_pair_surface_clearance_m": 0.7299772285598799,
+  "min_obstacle_surface_clearance_m": 0.5057602943961752,
+  "collision_steps": 0,
+  "obstacle_collision_steps": 0,
+  "collisions": 0,
+  "formation_rmse_over_time_m": 0.2141321354542998,
+  "final_formation_rmse_m": 0.01689561509398385,
+  "final_2s_mean_error_m": 0.01737070109780593,
+  "wind_peak_error_m": 0.7507466582706814,
+  "max_speed_m_s": 1.1303786055673974,
+  "max_tilt_degrees": 7.41790517079212,
+  "max_rotation_orthogonality_error": 1.7774670624248756e-13,
+  "safety_intervention_fraction": 0.010659560293137908,
+  "agent_decisions": 15010,
+  "ground_contact_agent_steps": 6526,
+  "motor_saturation_values": 0,
+  "landed_aircraft": 10,
+  "wind_gust_interval_s": [
+    46.5,
+    48.5
+  ],
+  "wind_peak_evaluation_interval_s": [
+    46.5,
+    51.5
+  ],
+  "mass_variation_range_fraction": [
+    -0.03,
+    0.03
+  ],
+  "motor_tau_variation_range_fraction": [
+    -0.08,
+    0.08
+  ],
+  "ground_contact_scope": "Landing-gear plane contact; ground agent-steps include intentional touchdown and resting contact.",
+  "simulation_wall_time_s": 10.473805259000073,
+  "stage_rmse_m": {
+    "TAKEOFF": 0.2580639337070422,
+    "V FORMATION": 0.16674406182804574,
+    "OBSTACLE PASSAGE": 0.1838913953676284,
+    "RING FORMATION": 0.1112400181893478,
+    "GRID FORMATION": 0.17696456957021992,
+    "WIND RECOVERY": 0.38411201711427717,
+    "LANDING": 0.19552755541476652
+  },
+  "dynamics": {
+    "mass_kg": 0.45,
+    "inertia_kg_m2": [
+      0.0023,
+      0.0023,
+      0.004
+    ],
+    "arm_m": 0.27,
+    "motor_time_constant_s": 0.035,
+    "per_drone_mass_kg": [
+      0.4379283683885406,
+      0.45715903268733377,
+      0.4532052020493335,
+      0.44110593159385403,
+      0.45394112833399697,
+      0.4567232595092458,
+      0.45673424581536165,
+      0.4492750473661787,
+      0.44895362015699053,
+      0.4597445149466287
+    ],
+    "per_rotor_time_constant_s": [
+      [
+        0.034568568982327706,
+        0.034489738220180664,
+        0.034303779912737246,
+        0.0340916073117941
+      ],
+      [
+        0.03570352540442724,
+        0.03623603117696517,
+        0.03404399256616659,
+        0.03397657359449305
+      ],
+      [
+        0.03245227285313484,
+        0.036460641333791455,
+        0.03315228742096449,
+        0.03498692533336891
+      ],
+      [
+        0.03238146079114684,
+        0.033821505287794894,
+        0.036446885731706055,
+        0.036551763375408004
+      ],
+      [
+        0.0329279355621863,
+        0.03495014317775394,
+        0.03443032403349763,
+        0.033838919915259884
+      ],
+      [
+        0.03778260234286396,
+        0.0376800116339642,
+        0.034824994103201654,
+        0.033301717514377494
+      ],
+      [
+        0.03260802819729327,
+        0.03476772375148654,
+        0.035864987070104444,
+        0.03751266565434238
+      ],
+      [
+        0.033819133349042296,
+        0.034513661831669734,
+        0.037421475063410224,
+        0.03256837038490591
+      ],
+      [
+        0.03311516122240578,
+        0.03466491090554259,
+        0.035385253793796305,
+        0.03732414933865045
+      ],
+      [
+        0.03558273055951809,
+        0.03587035238058195,
+        0.03533516988585821,
+        0.03628049617631222
+      ]
+    ],
+    "mass_calibration_known_to_controller": true,
+    "gear_height_m": 0.14,
+    "linear_drag_per_s": 0.12,
+    "max_rotor_thrust_N": 3.0
+  },
+  "disclosure": "Offline imitation learning; predefined assigned formation references; local avoidance features and an external heuristic safety governor; generic unvalidated 6-DoF dynamics with calibrated per-aircraft mass and inertia, varied rotor lag, and simplified landing-gear plane contact; no Gazebo-engine execution, MCU or real-flight measurement.",
+  "model_directory_relative_to_project": "model",
+  "model_directory": "model",
+  "file_sha256": {
+    "model/policy_int8.npz": "ec8b074b71738b3ec06de2437f8e925bf3f255f11096185347231bd626b80de8",
+    "model/policy_float.npz": "61a8b9a4ab7859a78a18e4233555fb8bfe4b1ce69d2b6a41a0179bdf007e0a50",
+    "model/tinyswarm_policy.c": "bb14b7036e025623b117133d1a6623cc6e4816229c9447e2d5db37e0a68537b9",
+    "policy.py": "33a6bdd7eeb8c75766b44383882d26998e0fd0c257f5b2c1901199a61b85e608",
+    "simulation/dynamics.py": "912899ad2e458dd7b4621c99a92c684cdde0c86efee447e43474431b72eaa834"
+  },
+  "project": "TinySwarm",
+  "method": "supervised imitation of bounded PD plus local repulsion",
+  "trained": true,
+  "training_seed": 20261220,
+  "network_seed": 41,
+  "network": [
+    12,
+    32,
+    32,
+    3
+  ],
+  "activations": [
+    "relu",
+    "relu",
+    "linear"
+  ],
+  "parameters": 1571,
+  "multiply_accumulates_per_drone": 1504,
+  "model_payload_bytes": 1796,
+  "model_payload_scope": "int8 weights + int32 biases + int32 requantization multipliers and shifts; excludes code, stack, input preprocessing and output scaling",
+  "c_activation_buffer_bytes": 64,
+  "input_normalization_scales": [
+    6.0,
+    6.0,
+    6.0,
+    3.0,
+    3.0,
+    3.0,
+    2.0,
+    2.0,
+    2.0,
+    4.0,
+    4.0,
+    4.0
+  ],
+  "input_order": [
+    "goal_error_x",
+    "goal_error_y",
+    "goal_error_z",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "reference_velocity_x",
+    "reference_velocity_y",
+    "reference_velocity_z",
+    "local_repulsion_x",
+    "local_repulsion_y",
+    "local_repulsion_z"
+  ],
+  "output_acceleration_limits_m_s2": [
+    4.0,
+    4.0,
+    3.0
+  ],
+  "quantization": "signed INT8 weights and activations; INT32 bias/accumulation; INT64 integer requantization intermediate",
+  "activation_scales": [
+    0.007874015748031496,
+    0.015114095315758979,
+    0.013463474882361567,
+    0.007874015748031496
+  ],
+  "training_samples": 120000,
+  "validation_samples": 20000,
+  "epochs": 160,
+  "training_seconds": 19.936540713,
+  "adam_learning_rate_init": 0.0015,
+  "teacher": {
+    "kp": 1.0,
+    "kd": 1.6,
+    "expression": "limits*tanh((kp*goal_error+kd*(vref-v)+repulsion)/limits)"
+  },
+  "float_validation_teacher_rmse_m_s2": 0.0093419192439307,
+  "int8_validation_teacher_rmse_m_s2": 0.041708134073350264,
+  "int8_float_rmse_m_s2": 0.04104671125354605,
+  "int8_validation_teacher_mae_m_s2": 0.033349261815611535,
+  "int8_equilibrium_output_m_s2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "quantization_calibration_samples": 4000,
+  "quantization_calibration_seed": 3393,
+  "activation_scale_search_factors": [
+    0.8600000000000001,
+    0.8400000000000001
+  ],
+  "quantization_calibration_float_rmse_m_s2": 0.04098568683115951,
+  "equilibrium_calibration": "Final INT32 biases adjusted to yield exact zero at zero observations",
+  "test_samples": 20000,
+  "test_seed": 494941,
+  "float_test_teacher_rmse_m_s2": 0.009313464067794718,
+  "int8_test_teacher_rmse_m_s2": 0.04176419414061701,
+  "int8_test_float_rmse_m_s2": 0.0411136070176375,
+  "int8_test_teacher_mae_m_s2": 0.03343157743202808,
+  "test_scope": "Fresh synthetic local states, excluded from training, model selection and calibration; not an unseen physical flight benchmark",
+  "c_python_exact_vectors": 1000,
+  "c_python_exact_match": true,
+  "host_c_ctypes_median_latency_us": 1.176498500001344,
+  "latency_scope": "CPU host benchmark including Python ctypes call; NOT MCU latency",
+  "compiler_command": "gcc -std=c99 -O3 -fPIC -shared tinyswarm_policy.c -o libtinyswarm.so",
+  "limitations": [
+    "Imitation learning, not multi-agent reinforcement learning",
+    "Local repulsion features are computed by explicit geometry",
+    "Formation targets and safety filtering are external",
+    "No hardware deployment, MCU timing, power or total firmware memory measurements"
+  ]
+}

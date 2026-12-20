@@ -1,0 +1,41 @@
+# Python environments, downloaded tools and private settings
+.venv
+.venv-*
+.tools
+.cache/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# Generated simulations and rendered video
+outputs/
+frames/
+render_progress.json
+*.mp4
+*.blend[0-9]*
+*.zip
+*.tar.xz
+*.log
+*.backup
+*.bak
+
+# Python and native builds
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.o
+*.so
+*.dll
+*.dylib
+build/
+dist/
+*.egg-info/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~

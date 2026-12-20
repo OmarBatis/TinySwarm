@@ -1,0 +1,21 @@
+services:
+  tinyswarm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tinyswarm:local
+    platform: linux/amd64
+    working_dir: /workspace
+    init: true
+    environment:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      EGL_PLATFORM: surfaceless
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    volumes:
+      - ./outputs:/workspace/outputs
+    command: ["doctor"]
+    # Override the container user on native Linux when host-owned output files
+    # are preferred: TINYSWARM_UID=$(id -u) TINYSWARM_GID=$(id -g) docker compose ...
+    user: "${TINYSWARM_UID:-0}:${TINYSWARM_GID:-0}"

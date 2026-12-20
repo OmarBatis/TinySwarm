@@ -1,0 +1,108 @@
+{
+  "project": "TinySwarm",
+  "method": "supervised imitation of bounded PD plus local repulsion",
+  "trained": true,
+  "training_seed": 20261220,
+  "network_seed": 41,
+  "network": [
+    12,
+    32,
+    32,
+    3
+  ],
+  "activations": [
+    "relu",
+    "relu",
+    "linear"
+  ],
+  "parameters": 1571,
+  "multiply_accumulates_per_drone": 1504,
+  "model_payload_bytes": 1796,
+  "model_payload_scope": "int8 weights + int32 biases + int32 requantization multipliers and shifts; excludes code, stack, input preprocessing and output scaling",
+  "c_activation_buffer_bytes": 64,
+  "input_normalization_scales": [
+    6.0,
+    6.0,
+    6.0,
+    3.0,
+    3.0,
+    3.0,
+    2.0,
+    2.0,
+    2.0,
+    4.0,
+    4.0,
+    4.0
+  ],
+  "input_order": [
+    "goal_error_x",
+    "goal_error_y",
+    "goal_error_z",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "reference_velocity_x",
+    "reference_velocity_y",
+    "reference_velocity_z",
+    "local_repulsion_x",
+    "local_repulsion_y",
+    "local_repulsion_z"
+  ],
+  "output_acceleration_limits_m_s2": [
+    4.0,
+    4.0,
+    3.0
+  ],
+  "quantization": "signed INT8 weights and activations; INT32 bias/accumulation; INT64 integer requantization intermediate",
+  "activation_scales": [
+    0.007874015748031496,
+    0.015114095315758979,
+    0.013463474882361567,
+    0.007874015748031496
+  ],
+  "training_samples": 120000,
+  "validation_samples": 20000,
+  "epochs": 160,
+  "training_seconds": 19.936540713,
+  "adam_learning_rate_init": 0.0015,
+  "teacher": {
+    "kp": 1.0,
+    "kd": 1.6,
+    "expression": "limits*tanh((kp*goal_error+kd*(vref-v)+repulsion)/limits)"
+  },
+  "float_validation_teacher_rmse_m_s2": 0.0093419192439307,
+  "int8_validation_teacher_rmse_m_s2": 0.041708134073350264,
+  "int8_float_rmse_m_s2": 0.04104671125354605,
+  "int8_validation_teacher_mae_m_s2": 0.033349261815611535,
+  "int8_equilibrium_output_m_s2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "quantization_calibration_samples": 4000,
+  "quantization_calibration_seed": 3393,
+  "activation_scale_search_factors": [
+    0.8600000000000001,
+    0.8400000000000001
+  ],
+  "quantization_calibration_float_rmse_m_s2": 0.04098568683115951,
+  "equilibrium_calibration": "Final INT32 biases adjusted to yield exact zero at zero observations",
+  "test_samples": 20000,
+  "test_seed": 494941,
+  "float_test_teacher_rmse_m_s2": 0.009313464067794718,
+  "int8_test_teacher_rmse_m_s2": 0.04176419414061701,
+  "int8_test_float_rmse_m_s2": 0.0411136070176375,
+  "int8_test_teacher_mae_m_s2": 0.03343157743202808,
+  "test_scope": "Fresh synthetic local states, excluded from training, model selection and calibration; not an unseen physical flight benchmark",
+  "c_python_exact_vectors": 1000,
+  "c_python_exact_match": true,
+  "host_c_ctypes_median_latency_us": 1.176498500001344,
+  "latency_scope": "CPU host benchmark including Python ctypes call; NOT MCU latency",
+  "compiler_command": "gcc -std=c99 -O3 -fPIC -shared tinyswarm_policy.c -o libtinyswarm.so",
+  "limitations": [
+    "Imitation learning, not multi-agent reinforcement learning",
+    "Local repulsion features are computed by explicit geometry",
+    "Formation targets and safety filtering are external",
+    "No hardware deployment, MCU timing, power or total firmware memory measurements"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "checks": {
+    "actual_logged_controller_inputs": 15010,
+    "c_python_int8_exact": true,
+    "recorded_physical_action_exact": true,
+    "maximum_action_replay_error_m_s2": 0.0,
+    "all_positions_finite": true,
+    "all_rotations_finite": true,
+    "rotation_determinant_min": 0.9999999999998035,
+    "rotation_determinant_max": 1.0000000000000138,
+    "all_ten_landed": true,
+    "touchdown_times_s": [
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336,
+      57.833333333333336
+    ],
+    "final_body_height_m": [
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14
+    ],
+    "expected_gear_height_m": 0.14,
+    "rollout_sha256": "577aae3e0167ac3c96189e0f133228e2527a4532390500850db52e504d107eb1",
+    "model_sha256": "ec8b074b71738b3ec06de2437f8e925bf3f255f11096185347231bd626b80de8"
+  },
+  "perturbed_start_seed_2027": {
+    "seed": 2027,
+    "initial_state_perturbed": true,
+    "policy_mode": "int8",
+    "safety_governor_enabled": true,
+    "num_drones": 10,
+    "duration_s": 60.0,
+    "physics_hz": 300,
+    "policy_hz": 25,
+    "video_fps": 30,
+    "physics_steps": 18000,
+    "min_separation_m": 1.5729943713871735,
+    "drone_radius_m": 0.42,
+    "min_pair_surface_clearance_m": 0.7329943713871735,
+    "min_obstacle_surface_clearance_m": 0.5053576221433975,
+    "collision_steps": 0,
+    "obstacle_collision_steps": 0,
+    "collisions": 0,
+    "formation_rmse_over_time_m": 0.21466459174141983,
+    "final_formation_rmse_m": 0.015769074353976804,
+    "final_2s_mean_error_m": 0.01627316794969666,
+    "wind_peak_error_m": 0.7522183527342021,
+    "max_speed_m_s": 1.1315503338899722,
+    "max_tilt_degrees": 7.476889528990916,
+    "max_rotation_orthogonality_error": 1.653122083666858e-13,
+    "safety_intervention_fraction": 0.010459693537641573,
+    "agent_decisions": 15010,
+    "ground_contact_agent_steps": 6528,
+    "motor_saturation_values": 0,
+    "landed_aircraft": 10,
+    "wind_gust_interval_s": [
+      46.5,
+      48.5
+    ],
+    "wind_peak_evaluation_interval_s": [
+      46.5,
+      51.5
+    ],
+    "mass_variation_range_fraction": [
+      -0.03,
+      0.03
+    ],
+    "motor_tau_variation_range_fraction": [
+      -0.08,
+      0.08
+    ],
+    "ground_contact_scope": "Landing-gear plane contact; ground agent-steps include intentional touchdown and resting contact.",
+    "simulation_wall_time_s": 8.799040197999602,
+    "stage_rmse_m": {
+      "TAKEOFF": 0.2621036499255749,
+      "V FORMATION": 0.1665494705501055,
+      "OBSTACLE PASSAGE": 0.18469710456290234,
+      "RING FORMATION": 0.11100624701999491,
+      "GRID FORMATION": 0.17583172330835883,
+      "WIND RECOVERY": 0.38453500057877915,
+      "LANDING": 0.19499599014226024
+    },
+    "dynamics": {
+      "mass_kg": 0.45,
+      "inertia_kg_m2": [
+        0.0023,
+        0.0023,
+        0.004
+      ],
+      "arm_m": 0.27,
+      "motor_time_constant_s": 0.035,
+      "per_drone_mass_kg": [
+        0.4379283683885406,
+        0.45715903268733377,
+        0.4532052020493335,
+        0.44110593159385403,
+        0.45394112833399697,
+        0.4567232595092458,
+        0.45673424581536165,
+        0.4492750473661787,
+        0.44895362015699053,
+        0.4597445149466287
+      ],
+      "per_rotor_time_constant_s": [
+        [
+          0.034568568982327706,
+          0.034489738220180664,
+          0.034303779912737246,
+          0.0340916073117941
+        ],
+        [
+          0.03570352540442724,
+          0.03623603117696517,
+          0.03404399256616659,
+          0.03397657359449305
+        ],
+        [
+          0.03245227285313484,
+          0.036460641333791455,
+          0.03315228742096449,
+          0.03498692533336891
+        ],
+        [
+          0.03238146079114684,
+          0.033821505287794894,
+          0.036446885731706055,
+          0.036551763375408004
+        ],
+        [
+          0.0329279355621863,
+          0.03495014317775394,
+          0.03443032403349763,
+          0.033838919915259884
+        ],
+        [
+          0.03778260234286396,
+          0.0376800116339642,
+          0.034824994103201654,
+          0.033301717514377494
+        ],
+        [
+          0.03260802819729327,
+          0.03476772375148654,
+          0.035864987070104444,
+          0.03751266565434238
+        ],
+        [
+          0.033819133349042296,
+          0.034513661831669734,
+          0.037421475063410224,
+          0.03256837038490591
+        ],
+        [
+          0.03311516122240578,
+          0.03466491090554259,
+          0.035385253793796305,
+          0.03732414933865045
+        ],
+        [
+          0.03558273055951809,
+          0.03587035238058195,
+          0.03533516988585821,
+          0.03628049617631222
+        ]
+      ],
+      "mass_calibration_known_to_controller": true,
+      "gear_height_m": 0.14,
+      "linear_drag_per_s": 0.12,
+      "max_rotor_thrust_N": 3.0
+    },
+    "disclosure": "Offline imitation learning; predefined assigned formation references; local avoidance features and an external heuristic safety governor; generic unvalidated 6-DoF dynamics with calibrated per-aircraft mass and inertia, varied rotor lag, and simplified landing-gear plane contact; no Gazebo-engine execution, MCU or real-flight measurement.",
+    "model_directory_relative_to_project": "model",
+    "model_directory": "model",
+    "file_sha256": {
+      "model/policy_int8.npz": "ec8b074b71738b3ec06de2437f8e925bf3f255f11096185347231bd626b80de8",
+      "model/policy_float.npz": "61a8b9a4ab7859a78a18e4233555fb8bfe4b1ce69d2b6a41a0179bdf007e0a50",
+      "model/tinyswarm_policy.c": "bb14b7036e025623b117133d1a6623cc6e4816229c9447e2d5db37e0a68537b9",
+      "policy.py": "33a6bdd7eeb8c75766b44383882d26998e0fd0c257f5b2c1901199a61b85e608",
+      "simulation/dynamics.py": "912899ad2e458dd7b4621c99a92c684cdde0c86efee447e43474431b72eaa834"
+    }
+  },
+  "scope": "Recorded INT8 mission and C replay. Additional perturbed start with seed 2027.",
+  "physical_variation": "Fixed independent +/-3% masses and +/-8% rotor time constants. Per-aircraft mass/inertia are known to the local controller.",
+  "landing_contact": "Simple unilateral landing-gear plane contact with damped horizontal velocity; motors shut down after touchdown. Ground contact is expected and not counted as aircraft/obstacle overlap."
+}
