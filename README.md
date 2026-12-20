@@ -73,25 +73,23 @@ The controller holds each acceleration command for **12 physics steps**. The sim
 
 For the V, ring and grid formations, the planner minimises the sum of squared travel distances when assigning new slots. Within a move from $t_0$ to $t_1$, the target follows a quintic curve with zero velocity and acceleration at both ends.
 
-```math
-u = \frac{t-t_0}{t_1-t_0}, \qquad s(u)=10u^3-15u^4+6u^5
-```
+<p align="center">
+  <img src="docs/assets/equations/quintic.svg" alt="The quintic blend is 10 u cubed minus 15 u to the fourth plus 6 u to the fifth, with u normalised to the duration of the move.">
+</p>
 
-```math
-\mathbf p_i^d(t)=\mathbf p_{i,0}+s(u)(\mathbf p_{i,1}-\mathbf p_{i,0}),
-\qquad \mathbf v_i^d(t)=\frac{d\mathbf p_i^d}{dt}
-```
+<p align="center">
+  <img src="docs/assets/equations/reference.svg" alt="Target position interpolates from the initial to the final slot using the quintic blend. Target velocity is its time derivative.">
+</p>
 
 For a neighbour within 3 m, let $d$ be the centre distance, $\mathbf n$ the unit vector from the neighbour to aircraft $i$, and $\dot d$ the relative radial speed. The governor applies the following correction to the current acceleration proposal, in SI units.
 
-```math
-b = -2.5\dot d-1.8(d-1.25)
-```
+<p align="center">
+  <img src="docs/assets/equations/braking-bound.svg" alt="The minimum radial acceleration is minus 2.5 times the radial speed minus 1.8 times the distance above 1.25 metres.">
+</p>
 
-```math
-\mathbf a_i \leftarrow \mathbf a_i +
-\max(0, b-\mathbf n^\top\mathbf a_i)\,\mathbf n
-```
+<p align="center">
+  <img src="docs/assets/equations/braking-update.svg" alt="Add the positive shortfall in radial acceleration along the outward unit vector.">
+</p>
 
 The rule assumes zero neighbour acceleration over the next control interval. The pillar rule uses a horizontal surface gap with a 0.35 m margin. The simulator processes constraints sequentially, then clips the final acceleration. This heuristic changed **160 of 15,010** nominal aircraft decisions.
 
@@ -102,22 +100,15 @@ The rule assumes zero neighbour acceleration over the next control interval. The
 
 For one airborne vehicle, $R$ maps body coordinates to the world frame. The total rotor thrust $T$ acts along the body axis $\mathbf e_3=(0,0,1)^\top$. The vehicle has mass $m$, inertia $J$, angular velocity $\boldsymbol\omega$ and body torque $\boldsymbol\tau$.
 
-```math
-\begin{aligned}
-\dot{\mathbf p} &= \mathbf v \\
-\dot{\mathbf v} &= \frac{T}{m}R\mathbf e_3-g\mathbf e_3-0.12\mathbf v+\mathbf a_{\mathrm{wind}} \\
-\dot R &= R[\boldsymbol\omega]_\times \\
-J\dot{\boldsymbol\omega} &= \boldsymbol\tau-\boldsymbol\omega\times(J\boldsymbol\omega)
-\end{aligned}
-```
+<p align="center">
+  <img src="docs/assets/equations/rigid-body.svg" alt="The vehicle accelerates under thrust, gravity, linear drag and wind. Its attitude follows the body angular velocity and its torque follows Euler’s rigid-body equation.">
+</p>
 
 The cross-product matrix satisfies $[\boldsymbol\omega]_\times\mathbf x=\boldsymbol\omega\times\mathbf x$. The motor mixer computes four thrust commands and limits each to 0–3 N. Each actual thrust $f_j$ approaches its command with time constant $\tau_j$ over $\Delta t=1/300$ s.
 
-```math
-f_{j,k+1}=f_{j,k}+
-\left(1-e^{-\Delta t/\tau_j}\right)
-\left(f^{\mathrm{cmd}}_{j,k}-f_{j,k}\right)
-```
+<p align="center">
+  <img src="docs/assets/equations/rotor-lag.svg" alt="Each rotor approaches commanded thrust exponentially. The remaining error scales by exp(−Δt ∕ τ) at every time step.">
+</p>
 
 The model uses a nominal mass of 0.45 kg and a rotor time constant of 35 ms. Mass varies by up to 3% and motor lag by up to 8%. The controller knows each vehicle's mass and inertia. Landing uses a simple ground plane and horizontal damping. The rotor animation illustrates thrust and does not measure RPM.
 
@@ -136,26 +127,21 @@ Each evaluation uses **1,504 multiply-accumulates**. The **1,796 bytes** of mode
 
 Define position error $\mathbf e_i=\mathbf p_i^d-\mathbf p_i$ and local repulsion $\mathbf r_i$. The four input groups use SI units. The policy divides them by their respective scales and clips each component.
 
-```math
-\mathbf x_i=\operatorname{clip}\!\left(
-\left[\frac{\mathbf e_i}{6},\frac{\mathbf v_i}{3},
-\frac{\mathbf v_i^d}{2},\frac{\mathbf r_i}{4}\right],-1,1\right)
-```
+<p align="center">
+  <img src="docs/assets/equations/observation.svg" alt="Divide position error, velocity, target velocity and repulsion by 6, 3, 2 and 4 respectively. Clip all components to the interval from minus one to one.">
+</p>
 
 The training teacher is a bounded proportional-derivative controller. For each axis $j$, the tildes denote physical values recovered from the clipped inputs. The gains are $k_p=1.0$ and $k_d=1.6$. The acceleration limits are $\mathbf L=(4,4,3)$ m/s².
 
-```math
-a_j^*=L_j\tanh\!\left(
-\frac{k_p\tilde e_j+k_d(\tilde v_j^d-\tilde v_j)+\tilde r_j}{L_j}
-\right)
-```
+<p align="center">
+  <img src="docs/assets/equations/teacher.svg" alt="The teacher applies a scaled hyperbolic tangent to the proportional, derivative and repulsion terms on each axis.">
+</p>
 
 At inference time the trained network replaces the teacher. It uses signed 8-bit inputs, weights and activations, 32-bit accumulators and 64-bit intermediates for rescaling. Feature preparation and conversion back to physical units use floating point.
 
-```math
-\mathbf q_i=F_{\mathrm{INT8}}\!\left(\operatorname{round}(127\mathbf x_i)\right),
-\qquad \hat a_{i,j}=L_j\,q_{i,j}/127
-```
+<p align="center">
+  <img src="docs/assets/equations/quantisation.svg" alt="Round the normalised inputs times 127, evaluate the INT8 network and multiply each output by its axis limit divided by 127.">
+</p>
 
 The exported [C99 implementation](model/tinyswarm_policy.c) accepts 12 signed bytes and returns three signed bytes. See the [header](model/tinyswarm_policy.h) for the interface and the [manifest](model/model_manifest.json) for the input order and quantization settings.
 

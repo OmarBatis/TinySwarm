@@ -1,113 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 398" width="1200" height="398" role="img" aria-labelledby="title desc">
-  <title id="title">Shared INT8 neural network</title>
-  <desc id="desc">Four vectors of three values give 12 inputs. Two dense ReLU layers each have 32 units. A final linear layer gives three signed acceleration outputs. Each dense layer has a bias.</desc>
-  <rect width="1200" height="398" rx="18" fill="#0B2030"/>
-  <text x="38" y="51" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.5" fill="#4CE4C4">OBSERVATION</text>
-  <text x="504" y="51" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#4CE4C4">DENSE 1</text>
-  <text x="785" y="51" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#4CE4C4">DENSE 2</text>
-  <text x="1056" y="51" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#4CE4C4">OUTPUT</text>
-  <path d="M38 72 H308" stroke="#334D5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M416 72 H592" stroke="#334D5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M697 72 H873" stroke="#334D5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M979 72 H1155" stroke="#334D5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <text x="38" y="116" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">Position error</text>
-  <circle cx="238" cy="109" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="263" cy="109" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="288" cy="109" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <text x="38" y="158" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">Velocity</text>
-  <circle cx="238" cy="151" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="263" cy="151" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="288" cy="151" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <text x="38" y="200" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">Target velocity</text>
-  <circle cx="238" cy="193" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="263" cy="193" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="288" cy="193" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <text x="38" y="242" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">Local repulsion</text>
-  <circle cx="238" cy="235" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="263" cy="235" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="288" cy="235" r="7.25" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="431.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="471.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="511.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="551.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="89.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="110.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="132.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="153.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="175.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="196.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="218.0" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="712.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="752.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="792.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <rect x="832.0" y="239.5" width="26" height="12" rx="3" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <path d="M344 172 L395 172" stroke="#BDD2DD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M401 172 l-13.0 7.0 l0.0 -14.0 Z" stroke="#BDD2DD" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#BDD2DD" />
-  <path d="M610 172 L661 172" stroke="#BDD2DD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M667 172 l-13.0 7.0 l0.0 -14.0 Z" stroke="#BDD2DD" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#BDD2DD" />
-  <path d="M891 172 L942 172" stroke="#BDD2DD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M948 172 l-13.0 7.0 l0.0 -14.0 Z" stroke="#BDD2DD" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#BDD2DD" />
-  <circle cx="1004" cy="117" r="9" fill="#FFBB62" stroke="none" stroke-width="2"/>
-  <text x="1031" y="125" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">x axis</text>
-  <circle cx="1004" cy="172" r="9" fill="#FFBB62" stroke="none" stroke-width="2"/>
-  <text x="1031" y="180" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">y axis</text>
-  <circle cx="1004" cy="227" r="9" fill="#FFBB62" stroke="none" stroke-width="2"/>
-  <text x="1031" y="235" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="500" text-anchor="start" letter-spacing="0" fill="#FFFFFF">z axis</text>
-  <text x="169" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#FFFFFF">12 values</text>
-  <text x="169" y="349" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#BDD2DD">4 vectors × 3 axes</text>
-  <text x="504" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#FFFFFF">32 ReLU</text>
-  <text x="504" y="349" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#BDD2DD">416 parameters</text>
-  <text x="785" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#FFFFFF">32 ReLU</text>
-  <text x="785" y="349" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#BDD2DD">1,056 parameters</text>
-  <text x="1056" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#FFFFFF">3 linear</text>
-  <text x="1056" y="349" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#BDD2DD">99 parameters</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="538" viewBox="0 0 1280 538" role="img" aria-labelledby="title desc">
+  <title id="title">Quantised multilayer perceptron</title>
+  <desc id="desc">The input consists of four groups of three features. Every dense layer includes biases. The hidden layers each contain 32 ReLU units, with the intermediate units omitted in this sketch. The final linear layer returns three components.</desc>
+  <rect width="1280" height="538" fill="white"/>
+  <g font-family="Times New Roman, Liberation Serif, Times, serif" font-size="26" fill="#151515">
+    <path d="M295 97L557 99 M295 97L557 157 M295 97L557 215 M295 97L557 303 M295 97L557 361 M295 97L557 419 M295 121L557 99 M295 121L557 157 M295 121L557 215 M295 121L557 303 M295 121L557 361 M295 121L557 419 M295 145L557 99 M295 145L557 157 M295 145L557 215 M295 145L557 303 M295 145L557 361 M295 145L557 419 M295 189L557 99 M295 189L557 157 M295 189L557 215 M295 189L557 303 M295 189L557 361 M295 189L557 419 M295 213L557 99 M295 213L557 157 M295 213L557 215 M295 213L557 303 M295 213L557 361 M295 213L557 419 M295 237L557 99 M295 237L557 157 M295 237L557 215 M295 237L557 303 M295 237L557 361 M295 237L557 419 M295 281L557 99 M295 281L557 157 M295 281L557 215 M295 281L557 303 M295 281L557 361 M295 281L557 419 M295 305L557 99 M295 305L557 157 M295 305L557 215 M295 305L557 303 M295 305L557 361 M295 305L557 419 M295 329L557 99 M295 329L557 157 M295 329L557 215 M295 329L557 303 M295 329L557 361 M295 329L557 419 M295 373L557 99 M295 373L557 157 M295 373L557 215 M295 373L557 303 M295 373L557 361 M295 373L557 419 M295 397L557 99 M295 397L557 157 M295 397L557 215 M295 397L557 303 M295 397L557 361 M295 397L557 419 M295 421L557 99 M295 421L557 157 M295 421L557 215 M295 421L557 303 M295 421L557 361 M295 421L557 419" stroke="#9d9d9d" stroke-width="1.23" fill="none"/>
+    <path d="M557 99L834 99 M557 99L834 157 M557 99L834 215 M557 99L834 303 M557 99L834 361 M557 99L834 419 M557 157L834 99 M557 157L834 157 M557 157L834 215 M557 157L834 303 M557 157L834 361 M557 157L834 419 M557 215L834 99 M557 215L834 157 M557 215L834 215 M557 215L834 303 M557 215L834 361 M557 215L834 419 M557 303L834 99 M557 303L834 157 M557 303L834 215 M557 303L834 303 M557 303L834 361 M557 303L834 419 M557 361L834 99 M557 361L834 157 M557 361L834 215 M557 361L834 303 M557 361L834 361 M557 361L834 419 M557 419L834 99 M557 419L834 157 M557 419L834 215 M557 419L834 303 M557 419L834 361 M557 419L834 419" stroke="#9d9d9d" stroke-width="1.23" fill="none"/>
+    <path d="M834 99L1102 163 M834 99L1102 259 M834 99L1102 355 M834 157L1102 163 M834 157L1102 259 M834 157L1102 355 M834 215L1102 163 M834 215L1102 259 M834 215L1102 355 M834 303L1102 163 M834 303L1102 259 M834 303L1102 355 M834 361L1102 163 M834 361L1102 259 M834 361L1102 355 M834 419L1102 163 M834 419L1102 259 M834 419L1102 355" stroke="#9d9d9d" stroke-width="1.23" fill="none"/>
+    <text x="295" y="45" font-size="27" text-anchor="middle" fill="#151515">Input (12)</text>
+    <text x="557" y="45" font-size="27" text-anchor="middle" fill="#151515">Hidden layer 1 (32)</text>
+    <text x="834" y="45" font-size="27" text-anchor="middle" fill="#151515">Hidden layer 2 (32)</text>
+    <text x="1102" y="45" font-size="27" text-anchor="middle" fill="#151515">Output (3)</text>
+    <text x="211" y="129" font-size="25" text-anchor="end" fill="#151515">Position error</text>
+    <path d="M252 87h-12v68h12" stroke="#151515" stroke-width="1.65" fill="none"/>
+    <text x="211" y="221" font-size="25" text-anchor="end" fill="#151515">Velocity</text>
+    <path d="M252 179h-12v68h12" stroke="#151515" stroke-width="1.65" fill="none"/>
+    <text x="211" y="313" font-size="25" text-anchor="end" fill="#151515">Target velocity</text>
+    <path d="M252 271h-12v68h12" stroke="#151515" stroke-width="1.65" fill="none"/>
+    <text x="211" y="405" font-size="25" text-anchor="end" fill="#151515">Local repulsion</text>
+    <path d="M252 363h-12v68h12" stroke="#151515" stroke-width="1.65" fill="none"/>
+    <circle cx="295" cy="97" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="121" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="145" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="189" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="213" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="237" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="281" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="305" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="329" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="373" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="397" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="295" cy="421" r="8.4" fill="#ffffff" stroke-width="2" stroke="#151515"/>
+    <circle cx="557" cy="99" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="557" cy="157" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="557" cy="215" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="557" cy="303" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="557" cy="361" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="557" cy="419" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="557" cy="244" r="2.3" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <circle cx="557" cy="259" r="2.3" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <circle cx="557" cy="274" r="2.3" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <circle cx="834" cy="99" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="834" cy="157" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="834" cy="215" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="834" cy="303" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="834" cy="361" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="834" cy="419" r="13" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <circle cx="834" cy="244" r="2.3" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <circle cx="834" cy="259" r="2.3" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <circle cx="834" cy="274" r="2.3" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <circle cx="1102" cy="163" r="14" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <path d="M1116 163L1170 163" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M1180 163 L1169 168 L1169 158 Z"/>
+    <text x="1208" y="169" font-size="27" text-anchor="middle" fill="#151515" font-style="italic">q<tspan dy="6" font-size="19">x</tspan><tspan dy="-6"> </tspan></text>
+    <circle cx="1102" cy="259" r="14" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <path d="M1116 259L1170 259" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M1180 259 L1169 264 L1169 254 Z"/>
+    <text x="1208" y="265" font-size="27" text-anchor="middle" fill="#151515" font-style="italic">q<tspan dy="6" font-size="19">y</tspan><tspan dy="-6"> </tspan></text>
+    <circle cx="1102" cy="355" r="14" fill="#ffffff" stroke-width="2.1" stroke="#151515"/>
+    <path d="M1116 355L1170 355" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M1180 355 L1169 360 L1169 350 Z"/>
+    <text x="1208" y="361" font-size="27" text-anchor="middle" fill="#151515" font-style="italic">q<tspan dy="6" font-size="19">z</tspan><tspan dy="-6"> </tspan></text>
+    <text x="295" y="477" font-size="26" text-anchor="middle" fill="#151515">Four 3D vectors</text>
+    <text x="295" y="509" font-size="23" text-anchor="middle" fill="#4b4b4b">Normalised inputs</text>
+    <text x="557" y="477" font-size="26" text-anchor="middle" fill="#151515">ReLU</text>
+    <text x="557" y="509" font-size="23" text-anchor="middle" fill="#4b4b4b">416 parameters</text>
+    <text x="834" y="477" font-size="26" text-anchor="middle" fill="#151515">ReLU</text>
+    <text x="834" y="509" font-size="23" text-anchor="middle" fill="#4b4b4b">1,056 parameters</text>
+    <text x="1102" y="477" font-size="26" text-anchor="middle" fill="#151515">Linear</text>
+    <text x="1102" y="509" font-size="23" text-anchor="middle" fill="#4b4b4b">99 parameters</text>
+  </g>
 </svg>

@@ -1,123 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 528" width="1200" height="528" role="img" aria-labelledby="title desc">
-  <title id="title">Closed-loop controller for one quadrotor</title>
-  <desc id="desc">A mission assigns targets. The controller reads local state and repulsion at 25 Hz. Its INT8 acceleration passes through a braking filter. Attitude, motors and dynamics update at 300 Hz. State feeds back into the next observation. Logged poses drive the Blender replay.</desc>
-  <rect width="1200" height="528" rx="18" fill="#F4F8FA"/>
-  <rect x="32" y="32" width="338" height="152" rx="12" fill="#FFFFFF" stroke="#C6D7DE" stroke-width="2"/>
-  <text x="54" y="66" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.45" fill="#006F65">MISSION</text>
-  <g transform="translate(302 57)">
-  <circle cx="6" cy="1" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="6" cy="43" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="15" cy="5" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="15" cy="39" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="24" cy="9" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="24" cy="35" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="33" cy="13" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="33" cy="31" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="42" cy="17" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="42" cy="27" r="3" fill="#006F65" stroke="none" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="449" viewBox="0 0 1280 449" role="img" aria-labelledby="title desc">
+  <title id="title">Control loop for one quadrotor</title>
+  <desc id="desc">A target and simulated state feed local features. The 25 Hz policy outputs a candidate acceleration. Local braking revises it using positions and velocities. Attitude control and rigid-body integration run at 300 Hz. Attitude and angular rates feed back into the PD controller. The 30 Hz pose log is used for replay only.</desc>
+  <rect width="1280" height="449" fill="white"/>
+  <g font-family="Times New Roman, Liberation Serif, Times, serif" font-size="26" fill="#151515">
+    <path d="M155 46v-9H320.0M684.0 37H849v9" stroke="#4b4b4b" stroke-width="1.4" fill="none"/>
+    <text x="502" y="45" font-size="26" text-anchor="middle" fill="#151515" font-style="italic">Formation control (25 Hz)</text>
+    <path d="M936 46v-9H957.5M1231.5 37H1253v9" stroke="#4b4b4b" stroke-width="1.4" fill="none"/>
+    <text x="1094.5" y="45" font-size="26" text-anchor="middle" fill="#151515" font-style="italic">Flight model (300 Hz)</text>
+    <text x="84" y="105" font-size="25" text-anchor="middle" fill="#151515">Target</text>
+    <path d="M18 128L143 128" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M155 128 L142 133.7 L142 122.3 Z"/>
+    <text x="83" y="161" font-size="26" text-anchor="middle" fill="#151515" font-style="italic">pᵈ, vᵈ</text>
+    <rect x="155" y="82" width="180" height="92" fill="white" stroke="#151515" stroke-width="2.1"/>
+    <text x="245" y="120" font-size="28" text-anchor="middle" fill="#151515">Local</text>
+    <text x="245" y="153" font-size="28" text-anchor="middle" fill="#151515">features</text>
+    <rect x="418" y="82" width="176" height="92" fill="white" stroke="#151515" stroke-width="2.1"/>
+    <text x="506" y="120" font-size="28" text-anchor="middle" fill="#151515">Shared</text>
+    <text x="506" y="153" font-size="28" text-anchor="middle" fill="#151515">INT8 policy</text>
+    <rect x="677" y="82" width="172" height="92" fill="white" stroke="#151515" stroke-width="2.1"/>
+    <text x="763" y="120" font-size="28" text-anchor="middle" fill="#151515">Local</text>
+    <text x="763" y="153" font-size="28" text-anchor="middle" fill="#151515">braking</text>
+    <rect x="936" y="82" width="208" height="92" fill="white" stroke="#151515" stroke-width="2.1"/>
+    <text x="1040" y="120" font-size="28" text-anchor="middle" fill="#151515">Attitude PD</text>
+    <text x="1040" y="153" font-size="28" text-anchor="middle" fill="#151515">and mixer</text>
+    <path d="M335 128L406 128" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M418 128 L405 133.7 L405 122.3 Z"/>
+    <text x="376.5" y="108" font-size="27" text-anchor="middle" fill="#151515" font-style="italic">x<tspan dy="6" font-size="19">i</tspan><tspan dy="-6"> </tspan></text>
+    <path d="M594 128L665 128" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M677 128 L664 133.7 L664 122.3 Z"/>
+    <text x="635.5" y="108" font-size="27" text-anchor="middle" fill="#151515" font-style="italic">â<tspan dy="6" font-size="19">i</tspan><tspan dy="-6"> </tspan></text>
+    <path d="M849 128L924 128" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M936 128 L923 133.7 L923 122.3 Z"/>
+    <text x="892.5" y="108" font-size="27" text-anchor="middle" fill="#151515" font-style="italic">a<tspan dy="6" font-size="19">i</tspan><tspan dy="-6"> </tspan></text>
+    <path d="M1040 174L1040 252" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M1040 264 L1034.3 251 L1045.7 251 Z"/>
+    <text x="1058" y="211" font-size="24" text-anchor="start" fill="#151515">Rotor thrust</text>
+    <text x="1058" y="238" font-size="24" text-anchor="start" fill="#151515">commands</text>
+    <rect x="936" y="264" width="208" height="92" fill="white" stroke="#151515" stroke-width="2.1"/>
+    <text x="1040" y="302" font-size="28" text-anchor="middle" fill="#151515">6-DoF model</text>
+    <text x="1040" y="335" font-size="28" text-anchor="middle" fill="#151515">with motor lag</text>
+    <path d="M1144 310 H1243 V128" stroke="#151515" stroke-width="2" fill="none"/>
+    <path d="M1243 128L1156 128" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M1144 128 L1157 122.3 L1157 133.7 Z"/>
+    <text x="1195" y="107" font-size="26" text-anchor="middle" fill="#151515" font-style="italic">R, ω</text>
+    <path d="M936 310 H245" stroke="#151515" stroke-width="2" fill="none"/>
+    <path d="M245 310L245 186" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M245 174 L250.7 187 L239.3 187 Z"/>
+    <circle cx="763" cy="310" r="4.8" fill="#151515" stroke-width="0" stroke="#151515"/>
+    <path d="M763 310L763 186" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M763 174 L768.7 187 L757.3 187 Z"/>
+    <text x="503" y="292" font-size="26" text-anchor="middle" fill="#151515">Simulated position and velocity</text>
+    <path d="M1040 356 V395 H807" stroke="#151515" stroke-width="2" fill="none"/>
+    <path d="M807 395L737 395" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M725 395 L738 389.3 L738 400.7 Z"/>
+    <text x="858" y="381" font-size="23" text-anchor="middle" fill="#151515">30 Hz</text>
+    <text x="657" y="403" font-size="27" text-anchor="middle" fill="#151515">Pose log</text>
+    <path d="M586 395L443 395" stroke="#151515" stroke-width="2" fill="none"/>
+    <path fill="#151515" d="M431 395 L444 389.3 L444 400.7 Z"/>
+    <text x="332" y="403" font-size="27" text-anchor="middle" fill="#151515">Blender replay</text>
   </g>
-  <text x="54" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">Assigned target</text>
-  <text x="54" y="157" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#415D6F">Position and velocity</text>
-  <rect x="431" y="32" width="338" height="152" rx="12" fill="#FFFFFF" stroke="#C6D7DE" stroke-width="2"/>
-  <text x="453" y="66" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.45" fill="#006F65">OBSERVATION   /   25 Hz</text>
-  <g transform="translate(701 57)">
-  <circle cx="9" cy="4" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="23" cy="4" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="37" cy="4" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="9" cy="16" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="23" cy="16" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="37" cy="16" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="9" cy="28" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="23" cy="28" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="37" cy="28" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="9" cy="40" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="23" cy="40" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  <circle cx="37" cy="40" r="4" fill="#006F65" stroke="none" stroke-width="2"/>
-  </g>
-  <text x="453" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">Local features</text>
-  <text x="453" y="157" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#415D6F">Error, velocities, repulsion</text>
-  <rect x="830" y="32" width="338" height="152" rx="12" fill="#0B2030" stroke="#0B2030" stroke-width="2"/>
-  <text x="852" y="66" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.45" fill="#4CE4C4">INFERENCE   /   25 Hz</text>
-  <g transform="translate(1100 57)">
-  <path d="M6 9 L24 6 L42 9" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 9 L24 16 L42 9" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 9 L24 26 L42 9" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 9 L24 36 L42 9" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 23 L24 6 L42 23" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 23 L24 16 L42 23" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 23 L24 26 L42 23" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 23 L24 36 L42 23" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 37 L24 6 L42 37" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 37 L24 16 L42 37" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 37 L24 26 L42 37" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M6 37 L24 36 L42 37" stroke="#4CE4C4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <circle cx="6" cy="9" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="42" cy="9" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="6" cy="23" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="42" cy="23" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="6" cy="37" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="42" cy="37" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="24" cy="6" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="24" cy="16" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="24" cy="26" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  <circle cx="24" cy="36" r="3.5" fill="#4CE4C4" stroke="none" stroke-width="2"/>
-  </g>
-  <text x="852" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#FFFFFF">Shared INT8 policy</text>
-  <text x="852" y="157" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#C5DBE3">12 inputs to 3 accelerations</text>
-  <rect x="830" y="284" width="338" height="152" rx="12" fill="#FFFFFF" stroke="#C6D7DE" stroke-width="2"/>
-  <text x="852" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.45" fill="#AA4C00">GOVERNOR   /   25 Hz</text>
-  <g transform="translate(1100 309)">
-  <path d="M1 39 L17 23 H30 L46 7" stroke="#AA4C00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M2 10 H41 M6 35 H46" stroke="#AA4C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5"/>
-  </g>
-  <text x="852" y="375" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">Local braking</text>
-  <text x="852" y="409" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#415D6F">Spacing and obstacle limits</text>
-  <rect x="431" y="284" width="338" height="152" rx="12" fill="#FFFFFF" stroke="#C6D7DE" stroke-width="2"/>
-  <text x="453" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.45" fill="#006F65">CONTROL   /   300 Hz</text>
-  <g transform="translate(701 309)">
-  <path d="M3 8 h40" stroke="#006F65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <circle cx="13" cy="8" r="4.8" fill="#006F65" stroke="none" stroke-width="2"/>
-  <path d="M3 22 h40" stroke="#006F65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <circle cx="33" cy="22" r="4.8" fill="#006F65" stroke="none" stroke-width="2"/>
-  <path d="M3 36 h40" stroke="#006F65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <circle cx="19" cy="36" r="4.8" fill="#006F65" stroke="none" stroke-width="2"/>
-  </g>
-  <text x="453" y="375" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">Attitude and thrust</text>
-  <text x="453" y="409" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#415D6F">PD control and motor mixing</text>
-  <rect x="32" y="284" width="338" height="152" rx="12" fill="#FFFFFF" stroke="#C6D7DE" stroke-width="2"/>
-  <text x="54" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.45" fill="#006F65">PHYSICS   /   300 Hz</text>
-  <g transform="translate(302 309)">
-  <path d="M8 7 L38 37 M38 7 L8 37" stroke="#006F65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <circle cx="8" cy="7" r="7" fill="none" stroke="#006F65" stroke-width="2"/>
-  <circle cx="8" cy="37" r="7" fill="none" stroke="#006F65" stroke-width="2"/>
-  <circle cx="38" cy="7" r="7" fill="none" stroke="#006F65" stroke-width="2"/>
-  <circle cx="38" cy="37" r="7" fill="none" stroke="#006F65" stroke-width="2"/>
-  <rect x="17" y="15" width="12" height="14" rx="2" fill="#006F65" stroke="none" stroke-width="2"/>
-  </g>
-  <text x="54" y="375" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">6-DoF quadrotor</text>
-  <text x="54" y="409" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#415D6F">Motor lag and rigid-body motion</text>
-  <path d="M371 108 L419 108" stroke="#6A8798" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M425 108 l-13.0 7.0 l0.0 -14.0 Z" stroke="#6A8798" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#6A8798" />
-  <path d="M430 360 L382 360" stroke="#6A8798" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M376 360 l13.0 -7.0 l0.0 14.0 Z" stroke="#6A8798" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#6A8798" />
-  <path d="M770 108 L818 108" stroke="#6A8798" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M824 108 l-13.0 7.0 l0.0 -14.0 Z" stroke="#6A8798" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#6A8798" />
-  <path d="M829 360 L781 360" stroke="#6A8798" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M775 360 l13.0 -7.0 l0.0 14.0 Z" stroke="#6A8798" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#6A8798" />
-  <path d="M999 185 L999 272" stroke="#006F65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M999 278 l-7.0 -13.0 l14.0 -0.0 Z" stroke="#006F65" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#006F65" />
-  <text x="979" y="241" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#006F65">Requested acceleration</text>
-  <path d="M201 283 V250 Q201 234 217 234 H584 Q600 234 600 218" stroke="#006F65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M600 218 L600 196" stroke="#006F65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M600 190 l7.0 13.0 l-14.0 -0.0 Z" stroke="#006F65" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#006F65" />
-  <text x="398" y="222" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#006F65">Simulated position and velocity</text>
-  <path d="M201 437 V468 Q201 481 214 481 H239" stroke="#6A8798" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M239 481 L262 481" stroke="#6A8798" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M268 481 l-13.0 7.0 l0.0 -14.0 Z" stroke="#6A8798" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#6A8798" />
-  <text x="285" y="488" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" fill="#006F65">30 Hz</text>
-  <text x="360" y="488" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">Pose log</text>
-  <path d="M461 481 L508 481" stroke="#6A8798" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M514 481 l-13.0 7.0 l0.0 -14.0 Z" stroke="#6A8798" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#6A8798" />
-  <text x="535" y="488" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#122F41">Blender replay</text>
-  <text x="1168" y="488" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#415D6F">One policy shared by all 10 vehicles</text>
 </svg>
