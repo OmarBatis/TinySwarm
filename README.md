@@ -191,3 +191,9 @@ python run.py validate --output-dir outputs/seed42
 The integration test checks reference metrics, C replay, ten animated bodies, forty rotors, a short H.264 render and a one-epoch training export. It writes its report to `outputs/qa_smoke/qa_result.json`.
 
 [Command-line interface](run.py) · [Mission and dynamics](simulation/dynamics.py) · [Validation code](simulation/validate.py) · [Model files](model/) · [Project documentation](docs/)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright © 2026 Omar Abdullah Salem Batis.
